@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<title>乔磊 & 张恒妹｜婚礼请柬</title>
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<style>
+			:root {
+				--star: #00f5ff;
+				--pink: #ff6b9d;
+				--deep: #050014;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif;
+				background: var(--deep);
+				color: #fff;
+				overflow-x: hidden;
+				scroll-behavior: smooth;
+			}
+
+			section {
+				width: 100%;
+				height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				perspective: 1000px;
+			}
+
+			h1,
+			h2,
+			h3 {
+				letter-spacing: .1em;
+				font-weight: 600;
+			}
+
+			.pulsar {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: 200px;
+				height: 200px;
+				transform: translate(-50%, -50%) rotateX(60deg);
+				background: radial-gradient(circle, var(--star) 5%, transparent 70%);
+				border-radius: 50%;
+				opacity: .7;
+				animation: pulse 2s ease-in-out infinite;
+			}
+
+			@keyframes pulse {
+
+				0%,
+				100% {
+					transform: translate(-50%, -50%) rotateX(60deg) scale(1);
+				}
+
+				50% {
+					transform: translate(-50%, -50%) rotateX(60deg) scale(1.4);
+				}
+			}
+
+			.hero {
+				z-index: 2;
+				text-align: center;
+			}
+
+			.hero h1 {
+				font-size: calc(2rem + 3vw);
+				margin-bottom: .4em;
+			}
+
+			.hero h1 span {
+				color: var(--pink);
+			}
+
+			.hero p {
+				font-size: 1.1rem;
+				opacity: .8;
+				margin-bottom: 2em;
+			}
+
+			.btn {
+				background: linear-gradient(135deg, var(--star), var(--pink));
+				border: none;
+				padding: 14px 32px;
+				border-radius: 30px;
+				font-size: 1rem;
+				color: #fff;
+				cursor: pointer;
+				transition: transform .3s;
+			}
+
+			.btn:hover {
+				transform: scale(1.05);
+			}
+
+			.gallery {
+				display: flex;
+				gap: 4vw;
+				overflow-x: auto;
+				scroll-snap-type: x mandatory;
+				padding: 0 6vw;
+			}
+
+			.gallery img {
+				height: 70vh;
+				border-radius: 12px;
+				scroll-snap-align: center;
+				object-fit: cover;
+				filter: brightness(.9) saturate(1.2);
+				transition: transform .4s;
+			}
+
+			.gallery img:hover {
+				transform: scale(1.05);
+			}
+
+			.card {
+				background: rgba(255, 255, 255, .08);
+				backdrop-filter: blur(12px);
+				border: 1px solid rgba(255, 255, 255, .15);
+				border-radius: 20px;
+				padding: 40px;
+				max-width: 480px;
+				text-align: center;
+			}
+
+			.card h2 {
+				margin-bottom: .8em;
+				font-size: 1.8rem;
+			}
+
+			.card p {
+				line-height: 1.8em;
+				font-size: 1.05rem;
+				margin-bottom: .6em;
+			}
+
+			.card strong {
+				color: var(--pink);
+			}
+
+			.rocket {
+				position: fixed;
+				bottom: 20px;
+				right: 20px;
+				width: 50px;
+				height: 50px;
+				background: var(--star);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transform: rotate(-45deg);
+				opacity: .8;
+				transition: opacity .3s;
+			}
+
+			.rocket:hover {
+				opacity: 1;
+			}
+		</style>
+	</head>
+	<body>
+
+		<!-- 1. 脉冲星开场 -->
+		<section id="home">
+			<div class="pulsar"></div>
+			<div class="hero">
+				<h1>乔磊 <span>&</span> 张恒妹</h1>
+				<p>搭乘「星舰·J&Z」号，共赴 2026.05.02 的宇宙级婚礼</p>
+				<button class="btn"
+					onclick="document.getElementById('pics').scrollIntoView({behavior:'smooth'})">查看航线</button>
+			</div>
+		</section>
+
+		<!-- 2. 照片走廊（本地图） -->
+		<section id="pics">
+			<div class="gallery">
+				<img src="holder1.jpg" alt="婚纱照1">
+				<img src="holder2.jpg" alt="婚纱照2">
+				<img src="holder3.jpg" alt="婚纱照3">
+			</div>
+		</section>
+
+		<!-- 3. 时间地点 + 一键导航 -->
+		<section id="info">
+			<div class="card">
+				<h2>婚礼坐标</h2>
+				<p><strong>时间：</strong>2026 年 05 月 02 日（周六）11:11</p>
+				<p><strong>地点：</strong>安徽省亳州市蒙城县乔圩村</p>
+				<a class="btn"
+					href="https://api.map.baidu.com/direction?origin=我的位置&destination=乔圩村&region=蒙城县&mode=driving&output=html&src=webapp.baidu.openAPIdemo"
+					target="_blank">一键导航</a>
+			</div>
+		</section>
+
+		<!-- 4. 小火箭返回 -->
+		<div class="rocket" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">🚀</div>
+
+		<!-- 5. 背景音乐 -->
+		<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+		<script>
+			// 首次点击任意处自动播放
+			document.addEventListener('click', function once() {
+				document.getElementById('bgm').play();
+				document.removeEventListener('click', once);
+			}, {
+				once: true
+			});
+		</script>
+	</body>
+</html>
